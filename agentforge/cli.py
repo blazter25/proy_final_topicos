@@ -10,13 +10,11 @@ from datetime import datetime
 from pathlib import Path
 
 from agentforge import __version__
-from agentforge.context import Config, PipelineContext
-from agentforge.gates import GateContext, LintGate, SecurityGate, TestsGate
+from agentforge.api import DEMO_DIR, check_project, run_pipeline
+from agentforge.context import Config
 from agentforge.llm import AnthropicClient, LLMClient, LLMError, ReplayClient
 from agentforge.metrics import load_metrics, render_report
-from agentforge.orchestrator import AutoApprover, InteractiveApprover, Pipeline
-
-DEMO_DIR = Path(__file__).parent / "demo"
+from agentforge.orchestrator import AutoApprover, InteractiveApprover
 
 
 def _add_run_options(parser: argparse.ArgumentParser) -> None:
@@ -98,10 +96,7 @@ def cmd_run(args: argparse.Namespace) -> int:
         return 2
     approver = InteractiveApprover() if args.approve == "interactive" else AutoApprover()
     log = _make_logger(out / "run.log")
-    pipeline = Pipeline(llm, out / "project", config, approver, log, provider)
-    metrics = pipeline.run(requirement, run_id=out.name)
-    metrics.save(out / "metrics.json")
-    (out / "REPORT.md").write_text(render_report(metrics.to_dict()), encoding="utf-8")
+    metrics = run_pipeline(requirement, out, llm, provider, config, approver, log)
     summary = metrics.summary()
     log(
         f"{'✅ Éxito' if metrics.success else '❌ Falló'} en {metrics.total_duration_s}s — "
@@ -119,21 +114,13 @@ def cmd_check(args: argparse.Namespace) -> int:
     if not project.is_dir():
         print(f"Error: {project} no es una carpeta", file=sys.stderr)
         return 2
-    config = Config(min_coverage=args.min_coverage)
-    gctx = GateContext(PipelineContext("", project), "", {}, config)
-    lint = LintGate(("app", "tests")).run(gctx)
-    security = SecurityGate(("app",)).run(gctx)
-    tests = TestsGate().run(gctx)
-    result = {
-        "coverage": tests.metrics.get("coverage"),
-        "tests_total": tests.metrics.get("tests_total"),
-        "lint_issues": lint.metrics.get("issues"),
-        "security_issues": security.metrics.get("issues"),
-    }
-    print(json.dumps(result, indent=2))
-    for gate in (lint, security, tests):
-        print(f"{'✔' if gate.passed else '✖'} {gate.name}: {gate.summary}", file=sys.stderr)
-    return 0 if all(g.passed for g in (lint, security, tests)) else 1
+    result = check_project(project, args.min_coverage)
+    keys = ("coverage", "tests_total", "lint_issues", "security_issues")
+    print(json.dumps({key: result[key] for key in keys}, indent=2))
+    for gate in result["gates"]:
+        mark = "✔" if gate["passed"] else "✖"
+        print(f"{mark} {gate['name']}: {gate['summary']}", file=sys.stderr)
+    return 0 if result["passed"] else 1
 
 
 def cmd_report(args: argparse.Namespace) -> int:
