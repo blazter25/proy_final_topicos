@@ -1,0 +1,17 @@
+{
+  "descripcion": "Línea base: desarrollo MANUAL de la misma Task API (mismo requerimiento). Completa los valores y ejecuta: agentforge report runs/<corrida> --baseline benchmarks/baseline_manual.json",
+  "minutos_manual": {
+    "requirements": null,
+    "design": null,
+    "code": null,
+    "tests": null,
+    "review": null,
+    "delivery": null
+  },
+  "calidad_manual": {
+    "coverage": null,
+    "tests_total": null,
+    "lint_issues": null,
+    "security_issues": null
+  }
+}
