@@ -14,9 +14,14 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# Servidor MCP (agentforge-mcp): expone los quality gates a cualquier cliente MCP.
+mcp = [
+    "mcp>=1.27,<2",
+]
 # Herramientas que los quality gates ejecutan sobre el proyecto generado
 # (y dependencias del proyecto demo "Task API").
 dev = [
+    "mcp>=1.27,<2",
     "pytest>=8.0",
     "pytest-cov>=5.0",
     "ruff>=0.6",
@@ -27,6 +32,7 @@ dev = [
 
 [project.scripts]
 agentforge = "agentforge.cli:main"
+agentforge-mcp = "agentforge.mcp_server:main"
 
 [tool.setuptools.packages.find]
 include = ["agentforge*"]
