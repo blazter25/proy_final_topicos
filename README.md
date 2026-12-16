@@ -46,6 +46,8 @@ La demo está guionada para ejercitar los tres mecanismos: un fallo de lint, una
 
 Una corrida de referencia ya incluida está en [`examples/demo_run/`](examples/demo_run/).
 
+**En Windows**, si `agentforge` no se reconoce (la carpeta `Scripts` de Python no está en el PATH), usa `python -m agentforge demo --out runs\demo`, o ejecuta [`scripts/demo-windows.bat`](scripts/demo-windows.bat), que instala, corre la demo, verifica el proyecto generado y muestra el informe.
+
 ### Corrida real con Claude
 
 ```bash
