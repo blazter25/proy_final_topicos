@@ -133,7 +133,7 @@ Todo el trabajo entra por **issue → rama → pull request** (CI en verde antes
 | Prefijo | Quién |
 |---|---|
 | `[agent:<rol>]` (`code`, `tests`, `docs`, `design`, `requirements`, `delivery`) | Agente de IA (Claude); además lleva los trailers `Co-Authored-By` y `Claude-Session` |
-| `[human]` o una fusión hecha desde la web de GitHub | Persona (Angel, director del proyecto) |
+| `[human]` | Persona (Angel, director del proyecto). Los PR #14 a #23 los fusionó el agente con el token de Angel, por orden suya; su mensaje de fusión lo dice |
 
 Cómo se desarrolló con IA, qué decidió cada parte, qué errores cometió el agente y cómo se organizó este historial: [`docs/specs/ai-log.md`](docs/specs/ai-log.md).
 

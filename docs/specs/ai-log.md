@@ -45,10 +45,10 @@ Fechas de la conversación (zona horaria de Panamá), salvo la marca de tiempo d
 | Elegir y aceptar el tema AgentForge | **Angel** (y el profesor lo aprobó) | El agente propuso el tema |
 | Iterar «hasta terminar» | **Angel** | Pidió el bucle sin pasos intermedios de aprobación |
 | Qué entregar y cuándo (Outcome + diagrama el 1 dic; zip; presentación; guía final) | **Angel** | |
-| Arquitectura (6 agentes, 8 gates, 3 mecanismos de corrección), umbrales (80 % de cobertura, 3 intentos, 2 retrabajos), stack de la demo (FastAPI) | Agente | Angel no las revisó una por una; las verá al fusionar los PR |
+| Arquitectura (6 agentes, 8 gates, 3 mecanismos de corrección), umbrales (80 % de cobertura, 3 intentos, 2 retrabajos), stack de la demo (FastAPI) | Agente | Angel no las revisó una por una; su revisión humana sigue pendiente (ver `docs/director-notes.md`) |
 | Servidor MCP, skill y `AGENTS.md` | Agente | Para cumplir «MCP si se integra IA generativa» y «skills/markdowns» de la guía |
 | Demo con respuestas pregrabadas y no con la API real | Agente | Para que sea reproducible y gratuita; **tiene un costo de honestidad**, ver §6 |
-| Dejar los PR abiertos para que los fusione Angel | Agente | El agente intentó fusionar con la cuenta de Angel; el modo automático del entorno lo bloqueó y se dejó a una persona, lo que además deja fusiones humanas en el historial |
+| Fusionar los PR #14 a #23 | Agente, **por orden expresa de Angel** | El 14 de diciembre el agente intentó fusionar con la cuenta de Angel y el modo automático del entorno lo bloqueó, así que los dejó abiertos. El 16 de diciembre Angel pidió «hazlo todo, déjalo listo» y el agente los fusionó en orden con el token de Angel, con la CI en verde. Son fusiones del agente, **no una revisión humana** |
 
 ## 5. Errores del agente y cómo se detectaron
 
@@ -68,7 +68,7 @@ Lo importante de esta lista: **las herramientas encontraron los errores, no la c
 | La tabla de la CLI en `api.md` no coincidía con las banderas reales | Se comparó con el parser (`build_parser`) | Se corrigió |
 | `business-rules.md` decía que todos los agentes escriben en su carpeta; tres escriben un documento fijo | Se leyó `agents.py` | Se corrigió en dos documentos |
 
-Límites del entorno que condicionaron el trabajo: el token de `gh` no sirve para GraphQL (se usó la API REST) y el modo automático bloqueó fusionar PR con la cuenta de Angel.
+Límites del entorno que condicionaron el trabajo: el token de `gh` no sirve para GraphQL (se usó la API REST) y el modo automático bloqueó fusionar PR con la cuenta de Angel hasta que él lo pidió de forma expresa (16 de diciembre).
 
 ## 6. Qué está medido y qué no
 
@@ -83,9 +83,9 @@ Las respuestas del cassette fueron **escritas por el agente** para ejercitar los
 ## 7. Cómo se armó el historial de este repositorio
 
 - **El código existía antes del repositorio.** Se escribió el 1 de diciembre y se entregó como `.zip`; el 14 de diciembre se organizó en pull requests por capas (núcleo → gates → agentes → orquestador → CLI → MCP → specs). Las fechas de los commits son las **reales de la subida** (14 de diciembre), no el orden en que se escribió el código. Solo el servidor MCP, las specs y el contexto para agentes se escribieron en ese orden ese día. No se alteró ninguna fecha.
-- **Identificación de commits:** los del agente llevan el prefijo `[agent:<rol>]`, autor `Claude` y los trailers `Co-Authored-By` y `Claude-Session`. Los de una persona llevan `[human]` o son fusiones hechas desde la web de GitHub.
+- **Identificación de commits:** los del agente llevan el prefijo `[agent:<rol>]`, autor `Claude` y los trailers `Co-Authored-By` y `Claude-Session`. Los de una persona llevan `[human]`. **Hasta ahora no hay ningún commit de una persona en el historial**: el primero será el de las notas del director (issue #13). Las fusiones #14 a #23 las hizo el agente con el token de Angel y su mensaje lo dice.
 - **Issues y PR:** los redactó el agente, pero se publican con la cuenta de Angel (es la que autoriza el acceso). Cada cuerpo lo dice en su primera línea.
-- **Fusión:** los PR están **apilados** (cada rama parte de la anterior). Se fusionan **en orden** desde la web de GitHub; así las fusiones son acciones humanas.
+- **Fusión:** los PR estaban **apilados** (cada rama parte de la anterior) y se fusionaron **en orden**, #14 → #23, el 16 de diciembre. Los fusionó el agente con el token de Angel y por orden expresa suya, con la CI en verde en cada uno. **No son revisión humana**: la revisión de Angel quedará registrada, cuando la haga, en `docs/director-notes.md`.
 
 ### Mapa de issues, PR y commits
 
