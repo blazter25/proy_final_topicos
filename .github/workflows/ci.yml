@@ -31,3 +31,26 @@ jobs:
         run: bandit -r agentforge -ll
       - name: Pruebas con umbral de cobertura
         run: pytest --cov=agentforge --cov-report=term-missing --cov-fail-under=80
+
+  demo:
+    name: Demo del pipeline (replay, sin red ni API key)
+    needs: quality
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Instalar dependencias
+        run: pip install -e ".[dev]"
+      - name: Correr el pipeline completo con respuestas pregrabadas
+        run: agentforge demo --out runs/ci-demo
+      - name: Quality gates sobre el proyecto generado
+        run: agentforge check runs/ci-demo/project
+      - name: Publicar proyecto generado, métricas e informe
+        uses: actions/upload-artifact@v4
+        with:
+          name: agentforge-demo-run
+          path: runs/ci-demo

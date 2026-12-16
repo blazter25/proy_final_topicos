@@ -1,0 +1,29 @@
+{
+  "name": "demo_task_api",
+  "description": "Respuestas pregrabadas de los 6 agentes para la demo Task API. Incluyen a propósito tres fallos que los quality gates detectan: lint (código v1), cobertura insuficiente (pruebas v1) y un criterio de aceptación sin implementar (hallazgo del revisor).",
+  "sequence": {
+    "requirements": [
+      "requirements_1.md"
+    ],
+    "design": [
+      "design_1.md"
+    ],
+    "code": [
+      "code_1.txt",
+      "code_2.txt",
+      "code_3.txt"
+    ],
+    "tests": [
+      "tests_1.txt",
+      "tests_2.txt",
+      "tests_3.txt"
+    ],
+    "review": [
+      "review_1.json",
+      "review_2.json"
+    ],
+    "delivery": [
+      "delivery_1.txt"
+    ]
+  }
+}

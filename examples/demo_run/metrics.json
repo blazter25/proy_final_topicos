@@ -1,0 +1,569 @@
+{
+  "run_id": "demo_run",
+  "started_at": "2026-12-01T16:08:59-05:00",
+  "provider": "replay",
+  "model": "replay",
+  "requirement": "Quiero una API REST para gestionar mis tareas personales.\n\nCada tarea tiene un título (obligatorio, de 1 a 100 caracteres), una descripción opcional, un estado (por hacer, en progreso o completada), una prioridad del 1 al 5 (por defecto 3) y una fecha límite opcional que no puede estar en el pasado.\n\nDebe permitir crear, listar, consultar, actualizar parcialmente y eliminar tareas. El listado debe poder filtrarse por estado y por prioridad. Debe validar los datos de entrada, devolver errores cla",
+  "stages": [
+    {
+      "name": "requirements",
+      "visit": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "duration_s": 0.0,
+          "llm_latency_s": 0.0,
+          "approval_s": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "gates": [
+            {
+              "name": "requisitos",
+              "passed": true,
+              "summary": "6 historias, 18 criterios de aceptación",
+              "details": "",
+              "metrics": {
+                "issues": 0,
+                "user_stories": 6,
+                "criteria": 18
+              },
+              "duration_s": 0.0,
+              "rework": false
+            }
+          ],
+          "passed": true,
+          "note": ""
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "name": "design",
+      "visit": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "duration_s": 0.0,
+          "llm_latency_s": 0.0,
+          "approval_s": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "gates": [
+            {
+              "name": "diseño",
+              "passed": true,
+              "summary": "6 endpoints, diagrama presente, 6 HU trazadas",
+              "details": "",
+              "metrics": {
+                "issues": 0,
+                "endpoints": 6,
+                "traced_stories": 6
+              },
+              "duration_s": 0.0,
+              "rework": false
+            }
+          ],
+          "passed": true,
+          "note": ""
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "name": "code",
+      "visit": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "duration_s": 0.039,
+          "llm_latency_s": 0.0,
+          "approval_s": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "gates": [
+            {
+              "name": "sintaxis",
+              "passed": true,
+              "summary": "Todos los archivos .py compilan",
+              "details": "",
+              "metrics": {
+                "issues": 0
+              },
+              "duration_s": 0.001,
+              "rework": false
+            },
+            {
+              "name": "lint",
+              "passed": false,
+              "summary": "2 violación(es) de lint",
+              "details": "app/main.py:10 E501 Line too long (136 > 100)\napp/repository.py:5 F401 `typing.Optional` imported but unused",
+              "metrics": {
+                "issues": 2
+              },
+              "duration_s": 0.037,
+              "rework": false
+            }
+          ],
+          "passed": false,
+          "note": ""
+        },
+        {
+          "attempt": 2,
+          "duration_s": 0.233,
+          "llm_latency_s": 0.0,
+          "approval_s": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "gates": [
+            {
+              "name": "sintaxis",
+              "passed": true,
+              "summary": "Todos los archivos .py compilan",
+              "details": "",
+              "metrics": {
+                "issues": 0
+              },
+              "duration_s": 0.001,
+              "rework": false
+            },
+            {
+              "name": "lint",
+              "passed": true,
+              "summary": "ruff sin violaciones",
+              "details": "",
+              "metrics": {
+                "issues": 0
+              },
+              "duration_s": 0.036,
+              "rework": false
+            },
+            {
+              "name": "seguridad",
+              "passed": true,
+              "summary": "bandit: 0 alto/medio (0 bajo)",
+              "details": "",
+              "metrics": {
+                "issues": 0,
+                "high": 0,
+                "medium": 0,
+                "low": 0
+              },
+              "duration_s": 0.195,
+              "rework": false
+            }
+          ],
+          "passed": true,
+          "note": ""
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "name": "tests",
+      "visit": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "duration_s": 0.934,
+          "llm_latency_s": 0.0,
+          "approval_s": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "gates": [
+            {
+              "name": "sintaxis",
+              "passed": true,
+              "summary": "Todos los archivos .py compilan",
+              "details": "",
+              "metrics": {
+                "issues": 0
+              },
+              "duration_s": 0.0,
+              "rework": false
+            },
+            {
+              "name": "lint",
+              "passed": true,
+              "summary": "ruff sin violaciones",
+              "details": "",
+              "metrics": {
+                "issues": 0
+              },
+              "duration_s": 0.033,
+              "rework": false
+            },
+            {
+              "name": "pruebas",
+              "passed": false,
+              "summary": "5 pruebas, cobertura 74.1% (no cumple)",
+              "details": "Cobertura 74.1% < mínimo 80.0%.\n  app/main.py: líneas sin cubrir 22, 44, 56-59, 65-67\n  app/models.py: líneas sin cubrir 46-48\n  app/repository.py: líneas sin cubrir 33-39, 43-50, 54-55",
+              "metrics": {
+                "issues": 1,
+                "tests_total": 5,
+                "tests_passed": 5,
+                "coverage": 74.1
+              },
+              "duration_s": 0.9,
+              "rework": false
+            }
+          ],
+          "passed": false,
+          "note": ""
+        },
+        {
+          "attempt": 2,
+          "duration_s": 1.383,
+          "llm_latency_s": 0.0,
+          "approval_s": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "gates": [
+            {
+              "name": "sintaxis",
+              "passed": true,
+              "summary": "Todos los archivos .py compilan",
+              "details": "",
+              "metrics": {
+                "issues": 0
+              },
+              "duration_s": 0.002,
+              "rework": false
+            },
+            {
+              "name": "lint",
+              "passed": true,
+              "summary": "ruff sin violaciones",
+              "details": "",
+              "metrics": {
+                "issues": 0
+              },
+              "duration_s": 0.043,
+              "rework": false
+            },
+            {
+              "name": "pruebas",
+              "passed": true,
+              "summary": "36 pruebas OK, cobertura 100.0%",
+              "details": "",
+              "metrics": {
+                "issues": 0,
+                "tests_total": 36,
+                "tests_passed": 36,
+                "coverage": 100.0
+              },
+              "duration_s": 1.336,
+              "rework": false
+            }
+          ],
+          "passed": true,
+          "note": ""
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "name": "review",
+      "visit": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "duration_s": 0.001,
+          "llm_latency_s": 0.0,
+          "approval_s": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "gates": [
+            {
+              "name": "revisión",
+              "passed": false,
+              "summary": "Cambios solicitados: 1 alto, 1 medio",
+              "details": "- [HIGH] app/models.py (HU-01, HU-04): TaskCreate y TaskUpdate aceptan cualquier due_date: POST /tasks y PATCH /tasks/{id} responden 201/200 con fechas anteriores a hoy en lugar de 422, incumpliendo un criterio de aceptación de ambas historias. Sugerencia: Agregar un field_validator('due_date') en TaskCreate y TaskUpdate que lance ValueError si la fecha es anterior a la fecha actual en UTC (hoy sigue siendo válido).\n- [MEDIUM] tests/test_tasks_api.py (HU-01, HU-04): La suite no verifica el criterio de fecha límite en el pasado, por eso la omisión pasó los controles automáticos pese a tener alta cobertura. Sugerencia: Agregar pruebas para fecha pasada (422) y para hoy y futuro (aceptadas), tanto en POST como en PATCH.",
+              "metrics": {
+                "issues": 2,
+                "findings_high": 1,
+                "findings_medium": 1,
+                "findings_low": 1
+              },
+              "duration_s": 0.0,
+              "rework": true
+            }
+          ],
+          "passed": false,
+          "note": ""
+        }
+      ],
+      "status": "rework"
+    },
+    {
+      "name": "code",
+      "visit": 2,
+      "attempts": [
+        {
+          "attempt": 1,
+          "duration_s": 0.226,
+          "llm_latency_s": 0.0,
+          "approval_s": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "gates": [
+            {
+              "name": "sintaxis",
+              "passed": true,
+              "summary": "Todos los archivos .py compilan",
+              "details": "",
+              "metrics": {
+                "issues": 0
+              },
+              "duration_s": 0.0,
+              "rework": false
+            },
+            {
+              "name": "lint",
+              "passed": true,
+              "summary": "ruff sin violaciones",
+              "details": "",
+              "metrics": {
+                "issues": 0
+              },
+              "duration_s": 0.033,
+              "rework": false
+            },
+            {
+              "name": "seguridad",
+              "passed": true,
+              "summary": "bandit: 0 alto/medio (0 bajo)",
+              "details": "",
+              "metrics": {
+                "issues": 0,
+                "high": 0,
+                "medium": 0,
+                "low": 0
+              },
+              "duration_s": 0.191,
+              "rework": false
+            }
+          ],
+          "passed": true,
+          "note": ""
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "name": "tests",
+      "visit": 2,
+      "attempts": [
+        {
+          "attempt": 1,
+          "duration_s": 1.228,
+          "llm_latency_s": 0.0,
+          "approval_s": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "gates": [
+            {
+              "name": "sintaxis",
+              "passed": true,
+              "summary": "Todos los archivos .py compilan",
+              "details": "",
+              "metrics": {
+                "issues": 0
+              },
+              "duration_s": 0.0,
+              "rework": false
+            },
+            {
+              "name": "lint",
+              "passed": true,
+              "summary": "ruff sin violaciones",
+              "details": "",
+              "metrics": {
+                "issues": 0
+              },
+              "duration_s": 0.031,
+              "rework": false
+            },
+            {
+              "name": "pruebas",
+              "passed": true,
+              "summary": "42 pruebas OK, cobertura 100.0%",
+              "details": "",
+              "metrics": {
+                "issues": 0,
+                "tests_total": 42,
+                "tests_passed": 42,
+                "coverage": 100.0
+              },
+              "duration_s": 1.196,
+              "rework": false
+            }
+          ],
+          "passed": true,
+          "note": ""
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "name": "review",
+      "visit": 2,
+      "attempts": [
+        {
+          "attempt": 1,
+          "duration_s": 0.001,
+          "llm_latency_s": 0.0,
+          "approval_s": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "gates": [
+            {
+              "name": "revisión",
+              "passed": true,
+              "summary": "Aprobado (0 medio, 2 bajo)",
+              "details": "",
+              "metrics": {
+                "issues": 0,
+                "findings_high": 0,
+                "findings_medium": 0,
+                "findings_low": 2
+              },
+              "duration_s": 0.0,
+              "rework": false
+            }
+          ],
+          "passed": true,
+          "note": ""
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "name": "delivery",
+      "visit": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "duration_s": 0.007,
+          "llm_latency_s": 0.0,
+          "approval_s": 0.0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "gates": [
+            {
+              "name": "entrega",
+              "passed": true,
+              "summary": "README, requirements.txt y CI (GitHub Actions) válidos",
+              "details": "",
+              "metrics": {
+                "issues": 0
+              },
+              "duration_s": 0.006,
+              "rework": false
+            }
+          ],
+          "passed": true,
+          "note": ""
+        }
+      ],
+      "status": "ok"
+    }
+  ],
+  "success": true,
+  "failed_stage": "",
+  "error": "",
+  "total_duration_s": 4.054,
+  "reworks": 1,
+  "summary": {
+    "llm_calls": 11,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "llm_latency_s": 0.0,
+    "approval_wait_s": 0.0,
+    "machine_time_s": 4.054,
+    "gate_evaluations": 22,
+    "gate_failures": 3,
+    "defects_caught": 5,
+    "first_try_pass_rate": 0.667,
+    "by_gate": {
+      "requisitos": {
+        "evaluations": 1,
+        "failures": 0,
+        "defects": 0
+      },
+      "diseño": {
+        "evaluations": 1,
+        "failures": 0,
+        "defects": 0
+      },
+      "sintaxis": {
+        "evaluations": 6,
+        "failures": 0,
+        "defects": 0
+      },
+      "lint": {
+        "evaluations": 6,
+        "failures": 1,
+        "defects": 2
+      },
+      "seguridad": {
+        "evaluations": 2,
+        "failures": 0,
+        "defects": 0
+      },
+      "pruebas": {
+        "evaluations": 3,
+        "failures": 1,
+        "defects": 1
+      },
+      "revisión": {
+        "evaluations": 2,
+        "failures": 1,
+        "defects": 2
+      },
+      "entrega": {
+        "evaluations": 1,
+        "failures": 0,
+        "defects": 0
+      }
+    },
+    "final": {
+      "requisitos": {
+        "issues": 0,
+        "user_stories": 6,
+        "criteria": 18
+      },
+      "diseño": {
+        "issues": 0,
+        "endpoints": 6,
+        "traced_stories": 6
+      },
+      "sintaxis": {
+        "issues": 0
+      },
+      "lint": {
+        "issues": 0
+      },
+      "seguridad": {
+        "issues": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0
+      },
+      "pruebas": {
+        "issues": 0,
+        "tests_total": 42,
+        "tests_passed": 42,
+        "coverage": 100.0
+      },
+      "revisión": {
+        "issues": 0,
+        "findings_high": 0,
+        "findings_medium": 0,
+        "findings_low": 2
+      },
+      "entrega": {
+        "issues": 0
+      }
+    }
+  }
+}

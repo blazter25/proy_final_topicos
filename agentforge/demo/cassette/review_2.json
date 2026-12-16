@@ -1,0 +1,25 @@
+```json
+{
+  "verdict": "approve",
+  "summary": "Todos los criterios de aceptación de HU-01 a HU-06 están implementados y probados; la regla de fecha límite quedó corregida en TaskCreate y TaskUpdate.",
+  "findings": [
+    {
+      "severity": "low",
+      "file": "app/main.py",
+      "line": null,
+      "requirement": "HU-02",
+      "message": "GET /tasks no pagina los resultados.",
+      "suggestion": "Agregar limit/offset si el volumen de tareas crece."
+    },
+    {
+      "severity": "low",
+      "file": "app/models.py",
+      "line": null,
+      "requirement": "HU-01",
+      "message": "La fecha 'hoy' se calcula en UTC; un usuario en otra zona horaria podría ver rechazada su fecha local durante unas horas.",
+      "suggestion": "Documentar la convención UTC o aceptar una zona horaria configurable."
+    }
+  ],
+  "traceability": {"HU-01": "ok", "HU-02": "ok", "HU-03": "ok", "HU-04": "ok", "HU-05": "ok", "HU-06": "ok"}
+}
+```

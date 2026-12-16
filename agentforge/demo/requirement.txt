@@ -1,0 +1,7 @@
+Quiero una API REST para gestionar mis tareas personales.
+
+Cada tarea tiene un título (obligatorio, de 1 a 100 caracteres), una descripción opcional, un estado (por hacer, en progreso o completada), una prioridad del 1 al 5 (por defecto 3) y una fecha límite opcional que no puede estar en el pasado.
+
+Debe permitir crear, listar, consultar, actualizar parcialmente y eliminar tareas. El listado debe poder filtrarse por estado y por prioridad. Debe validar los datos de entrada, devolver errores claros (por ejemplo, 404 cuando la tarea no existe) y exponer una ruta de verificación de salud del servicio.
+
+Los datos pueden vivir en memoria. Tiene que tener pruebas automatizadas y estar listo para integrarse con GitHub Actions.

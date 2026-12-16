@@ -1,0 +1,33 @@
+```json
+{
+  "verdict": "changes_requested",
+  "summary": "La API cubre CRUD, filtros y salud, pero no implementa la regla de fecha límite en el pasado exigida por HU-01 y HU-04, y ninguna prueba la verifica.",
+  "findings": [
+    {
+      "severity": "high",
+      "file": "app/models.py",
+      "line": null,
+      "requirement": "HU-01, HU-04",
+      "message": "TaskCreate y TaskUpdate aceptan cualquier due_date: POST /tasks y PATCH /tasks/{id} responden 201/200 con fechas anteriores a hoy en lugar de 422, incumpliendo un criterio de aceptación de ambas historias.",
+      "suggestion": "Agregar un field_validator('due_date') en TaskCreate y TaskUpdate que lance ValueError si la fecha es anterior a la fecha actual en UTC (hoy sigue siendo válido)."
+    },
+    {
+      "severity": "medium",
+      "file": "tests/test_tasks_api.py",
+      "line": null,
+      "requirement": "HU-01, HU-04",
+      "message": "La suite no verifica el criterio de fecha límite en el pasado, por eso la omisión pasó los controles automáticos pese a tener alta cobertura.",
+      "suggestion": "Agregar pruebas para fecha pasada (422) y para hoy y futuro (aceptadas), tanto en POST como en PATCH."
+    },
+    {
+      "severity": "low",
+      "file": "app/main.py",
+      "line": null,
+      "requirement": "HU-02",
+      "message": "GET /tasks devuelve la lista completa sin paginación; con muchos registros la respuesta crecería sin límite.",
+      "suggestion": "Considerar limit/offset en una iteración futura (fuera del alcance actual)."
+    }
+  ],
+  "traceability": {"HU-01": "partial", "HU-02": "ok", "HU-03": "ok", "HU-04": "partial", "HU-05": "ok", "HU-06": "ok"}
+}
+```

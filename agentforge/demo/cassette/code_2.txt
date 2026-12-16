@@ -1,0 +1,133 @@
+<file path="app/repository.py">
+"""In-memory storage for tasks."""
+
+from datetime import UTC, datetime
+from threading import Lock
+
+from app.models import Status, Task, TaskCreate, TaskUpdate
+
+
+class TaskRepository:
+    """Thread-safe in-memory task store."""
+
+    def __init__(self) -> None:
+        self._tasks: dict[int, Task] = {}
+        self._next_id = 1
+        self._lock = Lock()
+
+    def create(self, data: TaskCreate) -> Task:
+        """Store a new task and return it."""
+        with self._lock:
+            now = datetime.now(UTC)
+            task = Task(id=self._next_id, **data.model_dump(), created_at=now, updated_at=now)
+            self._tasks[task.id] = task
+            self._next_id += 1
+            return task
+
+    def get(self, task_id: int) -> Task | None:
+        """Return a task or None when it does not exist."""
+        with self._lock:
+            return self._tasks.get(task_id)
+
+    def list_all(self, status: Status | None = None, priority: int | None = None) -> list[Task]:
+        """Return tasks ordered by id, optionally filtered by status and/or priority."""
+        with self._lock:
+            tasks = sorted(self._tasks.values(), key=lambda task: task.id)
+        if status is not None:
+            tasks = [task for task in tasks if task.status == status]
+        if priority is not None:
+            tasks = [task for task in tasks if task.priority == priority]
+        return tasks
+
+    def update(self, task_id: int, data: TaskUpdate) -> Task | None:
+        """Apply the provided fields to a task; return None when it does not exist."""
+        with self._lock:
+            task = self._tasks.get(task_id)
+            if task is None:
+                return None
+            changes = data.model_dump(exclude_unset=True)
+            updated = task.model_copy(update={**changes, "updated_at": datetime.now(UTC)})
+            self._tasks[task_id] = updated
+            return updated
+
+    def delete(self, task_id: int) -> bool:
+        """Remove a task; return False when it does not exist."""
+        with self._lock:
+            return self._tasks.pop(task_id, None) is not None
+
+    def clear(self) -> None:
+        """Remove every task and restart the id counter (used by tests)."""
+        with self._lock:
+            self._tasks.clear()
+            self._next_id = 1
+</file>
+
+<file path="app/main.py">
+"""FastAPI application exposing the Task Manager API."""
+
+from typing import Annotated
+
+from fastapi import FastAPI, HTTPException, Query, Response
+
+from app.models import Status, Task, TaskCreate, TaskUpdate
+from app.repository import TaskRepository
+
+app = FastAPI(
+    title="Task Manager API",
+    version="1.0.0",
+    description="Create, list, update and delete personal tasks stored in memory.",
+)
+repository = TaskRepository()
+
+
+def _get_or_404(task_id: int) -> Task:
+    """Return the task or raise a 404 error with a clear message."""
+    task = repository.get(task_id)
+    if task is None:
+        raise HTTPException(status_code=404, detail=f"Task {task_id} not found")
+    return task
+
+
+@app.get("/health")
+def health() -> dict[str, str]:
+    """Liveness check."""
+    return {"status": "ok"}
+
+
+@app.post("/tasks", response_model=Task, status_code=201)
+def create_task(data: TaskCreate) -> Task:
+    """Create a task."""
+    return repository.create(data)
+
+
+@app.get("/tasks", response_model=list[Task])
+def list_tasks(
+    status: Status | None = None,
+    priority: Annotated[int | None, Query(ge=1, le=5)] = None,
+) -> list[Task]:
+    """List tasks, optionally filtered by status and priority."""
+    return repository.list_all(status=status, priority=priority)
+
+
+@app.get("/tasks/{task_id}", response_model=Task)
+def get_task(task_id: int) -> Task:
+    """Return a single task."""
+    return _get_or_404(task_id)
+
+
+@app.patch("/tasks/{task_id}", response_model=Task)
+def update_task(task_id: int, data: TaskUpdate) -> Task:
+    """Partially update a task."""
+    task = repository.update(task_id, data)
+    if task is None:
+        raise HTTPException(status_code=404, detail=f"Task {task_id} not found")
+    return task
+
+
+@app.delete("/tasks/{task_id}", status_code=204)
+def delete_task(task_id: int) -> Response:
+    """Delete a task."""
+    if not repository.delete(task_id):
+        raise HTTPException(status_code=404, detail=f"Task {task_id} not found")
+    return Response(status_code=204)
+</file>
